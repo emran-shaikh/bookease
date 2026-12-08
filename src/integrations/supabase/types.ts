@@ -27,6 +27,7 @@ export type Database = {
           reason: string | null
           start_time: string
         }
+        ComputedFields: never
         Insert: {
           court_id: string
           created_at?: string
@@ -67,6 +68,7 @@ export type Database = {
           created_at: string
           kind: string
         }
+        ComputedFields: never
         Insert: {
           booking_id: string
           created_at?: string
@@ -98,6 +100,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           booking_date: string
           court_id: string
@@ -188,6 +191,7 @@ export type Database = {
           venue_id: string | null
           zip_code: string | null
         }
+        ComputedFields: never
         Insert: {
           address?: string | null
           amenities?: string[] | null
@@ -277,6 +281,7 @@ export type Database = {
           id: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           court_id: string
           created_at?: string
@@ -308,6 +313,7 @@ export type Database = {
           name: string
           price_multiplier: number
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           date: string
@@ -331,6 +337,7 @@ export type Database = {
           key: string
           value: string
         }
+        ComputedFields: never
         Insert: {
           key: string
           value: string
@@ -348,20 +355,21 @@ export type Database = {
           event_at: string
           id: string
           is_suspicious: boolean
-          metadata: Json
+          metadata: NonNullable<Json>
           post_id: string
           suspicion_reason: string | null
           updated_at: string
           user_id: string
           window_action_count: number | null
         }
+        ComputedFields: never
         Insert: {
           action: string
           created_at?: string
           event_at?: string
           id?: string
           is_suspicious?: boolean
-          metadata?: Json
+          metadata?: NonNullable<Json>
           post_id: string
           suspicion_reason?: string | null
           updated_at?: string
@@ -374,7 +382,7 @@ export type Database = {
           event_at?: string
           id?: string
           is_suspicious?: boolean
-          metadata?: Json
+          metadata?: NonNullable<Json>
           post_id?: string
           suspicion_reason?: string | null
           updated_at?: string
@@ -408,6 +416,7 @@ export type Database = {
           status: Database["public"]["Enums"]["match_guest_contact_status"]
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           booking_id: string
           contact_user_id?: string | null
@@ -524,6 +533,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           cancelled_at?: string | null
           created_at?: string
@@ -590,6 +600,7 @@ export type Database = {
           updated_at: string
           venue_id: string | null
         }
+        ComputedFields: never
         Insert: {
           booking_id: string
           city?: string | null
@@ -695,6 +706,7 @@ export type Database = {
           type: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -750,6 +762,7 @@ export type Database = {
           updated_at: string
           whatsapp_number: string | null
         }
+        ComputedFields: never
         Insert: {
           account_number?: string | null
           account_title?: string | null
@@ -784,6 +797,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           attended_count?: number
           created_at?: string
@@ -837,6 +851,7 @@ export type Database = {
           specific_date: string | null
           start_time: string | null
         }
+        ComputedFields: never
         Insert: {
           court_id: string
           created_at?: string
@@ -889,6 +904,7 @@ export type Database = {
           updated_at: string
           whatsapp_number: string | null
         }
+        ComputedFields: never
         Insert: {
           account_number?: string | null
           account_title?: string | null
@@ -933,6 +949,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           booking_id?: string | null
           comment?: string | null
@@ -998,6 +1015,7 @@ export type Database = {
           sheet_row_key: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           booking_id: string
           created_at?: string
@@ -1056,6 +1074,7 @@ export type Database = {
           sync_status: string | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           auto_sync_enabled?: boolean
           created_at?: string
@@ -1111,6 +1130,7 @@ export type Database = {
           run_type: string
           started_at: string
         }
+        ComputedFields: never
         Insert: {
           completed_at?: string | null
           direction: string
@@ -1165,6 +1185,7 @@ export type Database = {
           start_time: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           booking_date: string
           court_id: string
@@ -1218,6 +1239,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -1272,6 +1294,7 @@ export type Database = {
           updated_at: string
           zip_code: string
         }
+        ComputedFields: never
         Insert: {
           address: string
           amenities?: string[] | null
@@ -1324,15 +1347,16 @@ export type Database = {
       }
       whatsapp_sessions: {
         Row: {
-          conversation_state: Json
+          conversation_state: NonNullable<Json>
           created_at: string
           id: string
           last_message_at: string
           phone_number: string
           user_id: string | null
         }
+        ComputedFields: never
         Insert: {
-          conversation_state?: Json
+          conversation_state?: NonNullable<Json>
           created_at?: string
           id?: string
           last_message_at?: string
@@ -1340,7 +1364,7 @@ export type Database = {
           user_id?: string | null
         }
         Update: {
-          conversation_state?: Json
+          conversation_state?: NonNullable<Json>
           created_at?: string
           id?: string
           last_message_at?: string
@@ -1376,6 +1400,7 @@ export type Database = {
           reason: string | null
           start_time: string | null
         }
+        ComputedFields: never
         Insert: {
           court_id?: string | null
           created_at?: string | null
@@ -1411,6 +1436,7 @@ export type Database = {
           full_name: string | null
           owner_id: string | null
         }
+        ComputedFields: never
         Relationships: [
           {
             foreignKeyName: "courts_owner_id_fkey"
@@ -1436,6 +1462,7 @@ export type Database = {
           owner_id: string | null
           whatsapp_number: string | null
         }
+        ComputedFields: never
         Insert: {
           account_number?: string | null
           account_title?: string | null
@@ -1454,8 +1481,14 @@ export type Database = {
       }
     }
     Functions: {
-      cleanup_expired_slot_locks: { Args: never; Returns: undefined }
-      close_expired_match_posts: { Args: never; Returns: number }
+      cleanup_expired_slot_locks: {
+        Args: Record<PropertyKey, never>
+        Returns: undefined
+      }
+      close_expired_match_posts: {
+        Args: Record<PropertyKey, never>
+        Returns: number
+      }
       create_match_post_from_booking: {
         Args: {
           _booking_id: string
