@@ -116,10 +116,9 @@ export default function Venues() {
   return (
     <div className="min-h-screen bg-background">
       <SEO 
-        title="Sports Venues | Multi-Court Indoor Sports Facilities"
-        description="Discover sports venues with multiple courts for cricket, futsal, badminton and more. Book courts at indoor sports arenas near you."
-        keywords="sports venue, indoor arena, multi-court facility, sports complex, court booking"
-        canonical="https://bookedhours.com/venues"
+        title="Sports Venues in Karachi | BookedHours"
+        description="Browse venue listings in Karachi and compare available courts, sports, locations, and operator-provided details."
+        canonical="https://www.bookedhours.com/venues"
       />
       <Header />
       

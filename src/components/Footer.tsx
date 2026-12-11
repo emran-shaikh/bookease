@@ -10,7 +10,7 @@ const Footer = () => {
           <div className="space-y-4">
             <h3 className="text-lg font-semibold text-foreground">BookedHours</h3>
             <p className="text-sm text-muted-foreground">
-              Your trusted platform for booking sports courts across Pakistan.
+              Browse sports court listings in Karachi, compare venue details, and check available times.
             </p>
           </div>
 
@@ -44,6 +44,11 @@ const Footer = () => {
               <li>
                 <Link to="/courts" className="text-muted-foreground hover:text-primary transition-colors">
                   Browse Courts
+                </Link>
+              </li>
+              <li>
+                <Link to="/booking-guide" className="text-muted-foreground hover:text-primary transition-colors">
+                  Booking Guide
                 </Link>
               </li>
               <li>

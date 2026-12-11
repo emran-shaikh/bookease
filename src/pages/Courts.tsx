@@ -201,10 +201,9 @@ export default function Courts() {
   return (
     <div className="min-h-screen bg-background">
       <SEO 
-        title="Indoor Sports Courts Near Me | Book Cricket, Futsal, Badminton Courts"
-        description="Find indoor cricket court, futsal ground, badminton court near you in Karachi. Online court booking system with hourly rates and instant reservation."
-        keywords="indoor sports hall booking, indoor court rental, rent sports facility, hourly sports court rate, indoor sports venue booking, cricket practice hall near me, futsal court near me, badminton court near me, shuttle court booking, badminton hall reservation"
-        canonical="https://bookedhours.com/courts"
+        title="Sports Courts in Karachi | BookedHours"
+        description="Browse individual court listings in Karachi, compare hourly prices and venue details, and check available booking times."
+        canonical="https://www.bookedhours.com/courts"
       />
       <Header />
       

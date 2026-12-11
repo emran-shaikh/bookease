@@ -1,5 +1,5 @@
 import { useState, useEffect, useMemo } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { format } from 'date-fns';
 import { useAuth } from '@/lib/auth';
 import { Button } from '@/components/ui/button';
@@ -8,9 +8,8 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@
 import { Slider } from '@/components/ui/slider';
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
-import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious } from '@/components/ui/carousel';
 import { ToggleGroup, ToggleGroupItem } from '@/components/ui/toggle-group';
-import { Calendar, MapPin, Clock, Shield, Search, Star, TrendingUp, Building2, LayoutGrid, Map, Users, Loader2 } from 'lucide-react';
+import { Calendar, MapPin, Clock, Shield, Search, Building2, LayoutGrid, Map, Users, Loader2 } from 'lucide-react';
 import { supabase } from '@/integrations/supabase/client';
 import { toast } from 'sonner';
 import { formatPrice } from '@/lib/currency';
@@ -40,9 +39,6 @@ interface Court {
   distance?: number;
   status: string;
   is_active: boolean;
-  booking_count?: number;
-  average_rating?: number;
-  review_count?: number;
 }
 
 interface Venue {
@@ -96,7 +92,6 @@ export default function Index() {
   const [standaloneCourts, setStandaloneCourts] = useState<Court[]>([]);
   const [filteredVenues, setFilteredVenues] = useState<Venue[]>([]);
   const [filteredStandaloneCourts, setFilteredStandaloneCourts] = useState<Court[]>([]);
-  const [popularItems, setPopularItems] = useState<(Venue | Court)[]>([]);
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedSport, setSelectedSport] = useState<string>('all');
   const [selectedLocation, setSelectedLocation] = useState<string>('all');
@@ -233,8 +228,6 @@ export default function Index() {
       });
       setOpenMatches(upcomingOpenMatches);
 
-      // Fetch popular items (venues with most bookings)
-      await fetchPopularItems(processedVenues, processedStandalone);
     } catch (error) {
       console.error('Error fetching data:', error);
       toast.error('Error', {
@@ -245,79 +238,6 @@ export default function Index() {
     }
   };
 
-  const fetchPopularItems = async (venuesList: Venue[], standaloneList: Court[]) => {
-    try {
-      // Get booking counts for all courts
-      const allCourtIds = [
-        ...venuesList.flatMap(v => v.courts.map(c => c.id)),
-        ...standaloneList.map(c => c.id)
-      ];
-
-      const venueStats = await Promise.all(
-        venuesList.slice(0, 6).map(async (venue) => {
-          let totalBookings = 0;
-          let totalRating = 0;
-          let totalReviews = 0;
-
-          for (const court of venue.courts) {
-            const { data: reviewsData } = await supabase
-              .from('reviews')
-              .select('rating')
-              .eq('court_id', court.id);
-
-            if (reviewsData && reviewsData.length > 0) {
-              totalRating += reviewsData.reduce((acc, r) => acc + r.rating, 0);
-              totalReviews += reviewsData.length;
-              totalBookings += reviewsData.length;
-            }
-          }
-
-          return {
-            item: venue,
-            type: 'venue' as const,
-            booking_count: totalBookings,
-            average_rating: totalReviews > 0 ? totalRating / totalReviews : 0,
-            review_count: totalReviews,
-          };
-        })
-      );
-
-      const courtStats = await Promise.all(
-        standaloneList.slice(0, 4).map(async (court) => {
-          const { data: reviewsData } = await supabase
-            .from('reviews')
-            .select('rating')
-            .eq('court_id', court.id);
-
-          const averageRating = reviewsData && reviewsData.length > 0
-            ? reviewsData.reduce((acc, r) => acc + r.rating, 0) / reviewsData.length
-            : 0;
-
-          return {
-            item: { ...court, booking_count: reviewsData?.length || 0, average_rating: averageRating, review_count: reviewsData?.length || 0 },
-            type: 'court' as const,
-            booking_count: reviewsData?.length || 0,
-            average_rating: averageRating,
-            review_count: reviewsData?.length || 0,
-          };
-        })
-      );
-
-      // Combine and sort by popularity
-      const allItems = [...venueStats, ...courtStats]
-        .sort((a, b) => {
-          const scoreA = (a.booking_count || 0) * 2 + (a.average_rating || 0);
-          const scoreB = (b.booking_count || 0) * 2 + (b.average_rating || 0);
-          return scoreB - scoreA;
-        })
-        .slice(0, 6)
-        .map(s => s.item);
-
-      setPopularItems(allItems);
-    } catch (error) {
-      console.error('Error fetching popular items:', error);
-    }
-  };
 
   const calculateDistance = (lat1: number, lng1: number, lat2: number, lng2: number): number => {
     const R = 6371;
@@ -471,11 +391,10 @@ export default function Index() {
 
   return (
     <div className="relative min-h-screen overflow-hidden bg-background">
-      <SEO 
-        title="Indoor Court Booking Karachi | Cricket, Futsal, Badminton - BookedHours"
-        description="Book indoor sports courts online in Karachi. Indoor cricket court booking, futsal ground booking, badminton court reservation. Real-time availability, instant confirmation."
-        keywords="indoor court booking, book indoor sports court, indoor cricket court booking, indoor futsal court booking, indoor badminton court booking, indoor tennis court booking, sports court reservation, online court booking system, indoor court booking in Karachi, cricket indoor academy Karachi, futsal ground booking Karachi, badminton court booking Karachi"
-        canonical="https://bookedhours.com"
+      <SEO
+        title="Sports Court Booking in Karachi | BookedHours"
+        description="Browse sports court listings in Karachi, compare venue details and hourly rates, check availability, and follow the listed payment steps to reserve a court."
+        canonical="https://www.bookedhours.com/"
       />
       {/* Hero Section */}
       <div className="relative h-[60vh] sm:h-[65vh] md:h-[70vh] overflow-hidden">
@@ -501,15 +420,10 @@ export default function Index() {
         <div className="container relative z-10 flex flex-col items-center justify-center space-y-4 sm:space-y-6 md:space-y-8 pt-8 sm:pt-12 md:pt-16 text-center px-4">
           <div className="space-y-3 sm:space-y-4 md:space-y-6 animate-fade-in">
             <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-7xl font-bold tracking-tight text-foreground leading-tight">
-              Indoor Court Booking
-              <br />
-              <span className="bg-gradient-to-r from-primary to-primary/60 bg-clip-text text-transparent">
-                Cricket, Futsal, Badminton
-              </span>
+Sports courts in Karachi
             </h1>
             <p className="mx-auto max-w-xl md:max-w-2xl text-sm sm:text-base md:text-lg lg:text-xl text-muted-foreground leading-relaxed px-2">
-              Find and book sports venues near you. Browse venues with multiple courts
-              or individual courts with real-time availability.
+              Browse current venue listings, compare court details and hourly prices, and check available times before you reserve.
             </p>
           </div>
         </div>
@@ -812,9 +726,22 @@ export default function Index() {
           ) : null
         )}
 
-        {/* Popular Section */}
-        {popularItems.length > 0 && (
-          <section className="pb-8 sm:pb-12 md:pb-16">
+        <section className="border-t py-8 sm:py-10 md:py-12">
+          <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+            <div className="max-w-2xl">
+              <p className="text-sm font-medium text-primary">Before you book</p>
+              <h2 className="mt-1 text-xl font-bold text-foreground sm:text-2xl">Check the details before you travel</h2>
+              <p className="mt-2 text-sm leading-6 text-muted-foreground">
+                Compare the listed court, location, hours, and price. Review the total and payment instructions at checkout; a reservation remains pending until the venue verifies payment.
+              </p>
+            </div>
+            <Button asChild variant="outline" className="shrink-0">
+              <Link to="/booking-guide">Read the booking guide</Link>
+            </Button>
+          </div>
+        </section>
+
+        <section className="pb-8 sm:pb-12 md:pb-16">
             <div className="mb-4 sm:mb-6 md:mb-8 flex items-center gap-2 sm:gap-3">
               <div className="flex h-10 w-10 sm:h-12 sm:w-12 items-center justify-center rounded-xl bg-gradient-to-br from-primary/20 to-primary/5">
                 <TrendingUp className="h-5 w-5 sm:h-6 sm:w-6 text-primary" />
@@ -1085,7 +1012,7 @@ export default function Index() {
             </div>
             <h3 className="text-sm sm:text-lg font-semibold">Find Nearby</h3>
             <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed hidden sm:block">
-              Discover top-rated venues in your area
+              Browse listings by sport and location
             </p>
           </div>
 
@@ -1113,9 +1040,9 @@ export default function Index() {
             <div className="flex h-12 w-12 sm:h-16 sm:w-16 items-center justify-center rounded-xl sm:rounded-2xl bg-gradient-to-br from-primary/20 to-primary/5 group-hover:from-primary/30 group-hover:to-primary/10 transition-all duration-300">
               <Shield className="h-6 w-6 sm:h-8 sm:w-8 text-primary" />
             </div>
-            <h3 className="text-sm sm:text-lg font-semibold">Secure Pay</h3>
+            <h3 className="text-sm sm:text-lg font-semibold">Booking Status</h3>
             <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed hidden sm:block">
-              Industry-standard encryption
+              See whether a reservation is pending or confirmed
             </p>
           </div>
         </section>

@@ -13,4 +13,4 @@ Allow: /
 User-agent: *
 Allow: /
 
-Sitemap: https://bookedhours.com/sitemap.xml
+Sitemap: https://www.bookedhours.com/sitemap.xml

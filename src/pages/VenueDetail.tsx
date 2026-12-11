@@ -162,7 +162,7 @@ export default function VenueDetail() {
         title={`${venue.name} | Sports Venue in ${venue.city}`}
         description={venue.description || `Book sports courts at ${venue.name} in ${venue.city}. Multiple courts available for various sports.`}
         keywords={`${venue.name}, sports venue, ${venue.city}, court booking`}
-        canonical={`https://bookedhours.com/venues/${venue.slug}`}
+        canonical={`https://www.bookedhours.com/venues/${venue.slug}`}
       />
       <Header />
       
